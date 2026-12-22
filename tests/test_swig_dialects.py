@@ -39,7 +39,7 @@ def _kicad(version: str) -> SimpleNamespace:
 
 @pytest.mark.parametrize(
     "version, major",
-    [("7.0", 7), ("8.0", 8), ("9.0", 9), ("10.0", 10), ("10.99", 10)],
+    [("7.0", 7), ("8.0", 8), ("9.0", 9), ("10.0", 10), ("10.99", 10), ("11.0", 11), ("11.99", 11)],
 )
 def test_the_dialect_is_chosen_by_the_major(
     swig: SimpleNamespace, version: str, major: int
@@ -48,14 +48,14 @@ def test_the_dialect_is_chosen_by_the_major(
     assert swig.dialects.select(_kicad(version)).major == major
 
 
-@pytest.mark.parametrize("version", ["6.0", "11.0", "", "nightly"])
+@pytest.mark.parametrize("version", ["6.0", "12.0", "", "nightly"])
 def test_a_major_with_no_dialect_is_unsupported(
     swig: SimpleNamespace, version: str
 ) -> None:
     """The backend refuses it when it is made, naming the supported range."""
-    with pytest.raises(swig.api.Unsupported, match="KiCad 7 to 10"):
+    with pytest.raises(swig.api.Unsupported, match="KiCad 7 to 11"):
         swig.dialects.select(_kicad(version))
-    with pytest.raises(swig.api.Unsupported, match="KiCad 7 to 10"):
+    with pytest.raises(swig.api.Unsupported, match="KiCad 7 to 11"):
         swig.backend(_kicad(version))
 
 

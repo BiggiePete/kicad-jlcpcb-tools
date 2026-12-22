@@ -24,7 +24,9 @@ from tests.wx_harness import module, temporary_modules, wx_stubs
         ("9.0", True),
         ("10.0", True),
         ("10.99", True),
-        ("11.0", False),
+        ("11.0", True),
+        ("11.99", True),
+        ("12.0", False),
     ],
 )
 def test_package_launch_checks_version_before_loading_window(
@@ -111,6 +113,6 @@ def test_package_launch_checks_version_before_loading_window(
             window.assert_not_called()
             assert wx["wx"].MessageBox.call_count == 2
             assert wx["wx"].MessageBox.call_args.args[:2] == (
-                f"JLCPCB Tools works with KiCad 7 to 10; this is KiCad {version}.",
+                f"JLCPCB Tools works with KiCad 7 to 11; this is KiCad {version}.",
                 "Unsupported KiCad version",
             )

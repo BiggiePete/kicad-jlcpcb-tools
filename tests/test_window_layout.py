@@ -565,12 +565,12 @@ def test_a_kicad_with_no_dialect_is_refused_before_the_window_opens() -> None:
     provider = MagicMock()
     assert _board_path is not None
     provider.get_pcbnew().GetBoard().GetFileName.return_value = str(_board_path)
-    provider.get_pcbnew().GetMajorMinorVersion.return_value = "11.0"
+    provider.get_pcbnew().GetMajorMinorVersion.return_value = "12.0"
     backend = sys.modules[f"{mainwindow.__package__}.kicad_backend"]
     window = object.__new__(mainwindow.JLCPCBTools)
 
     with pytest.raises(
-        backend.Unsupported, match=r"KiCad 7 to 10; this is KiCad 11\.0"
+        backend.Unsupported, match=r"KiCad 7 to 11; this is KiCad 12\.0"
     ):
         mainwindow.JLCPCBTools.__init__(window, None, provider)
 

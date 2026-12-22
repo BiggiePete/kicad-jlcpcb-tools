@@ -4,7 +4,7 @@
 
 ***
 
-<img src="https://img.shields.io/badge/KiCAD-v7-green"/> <img src="https://img.shields.io/badge/KiCAD-v8-purple"/> <img src="https://img.shields.io/badge/KiCAD-v9-ff69b4"/> <img src="https://img.shields.io/badge/KiCAD-v10-blue"/>
+<img src="https://img.shields.io/badge/KiCAD-v7-green"/> <img src="https://img.shields.io/badge/KiCAD-v8-purple"/> <img src="https://img.shields.io/badge/KiCAD-v9-ff69b4"/> <img src="https://img.shields.io/badge/KiCAD-v10-blue"/> <img src="https://img.shields.io/badge/KiCAD-v11-teal"/>
 
 ***
 
@@ -87,9 +87,29 @@ git clone https://github.com/Bouni/kicad-jlcpcb-tools.git
 ```
 
 > [!NOTE]
-> `<version>` can be `7.0`, `8.0`, `9.0`, or `X.YY` depending on the version you use. You may need to create the `scripting/plugins` folder if it does not exist.
+> `<version>` can be `7.0`, `8.0`, `9.0`, `10.0`, `11.0`, or `X.YY` depending on the version you use. KiCad 11 uses the IPC plugin layout described below. You may need to create the `scripting/plugins` folder if it does not exist.
 
 After cloning, choose **Tools → External Plugins → Refresh Plugins** in the *PCB Editor* (or restart KiCad) to load the plugin.
+
+### KiCad 11 (IPC plugins)
+
+KiCad 11 removed the SWIG `pcbnew` Python bindings and its bundled Python. The
+plugin now runs as a KiCad IPC plugin (`plugin.json` and `ipc_plugin.py`) in its
+own process and talks to the PCB Editor through the bundled `kicad-python`
+client in `lib/kipy`.
+
+1. Clone or copy this repo into KiCad's IPC plugin folder, for example
+   `Documents/KiCad/11.0/plugins` on Windows/macOS or
+   `~/.local/share/kicad/11.0/plugins` on Linux.
+2. In **Preferences > Plugins**, enable the KiCad API and select a Python
+   interpreter that has wxPython installed. KiCad creates a virtual environment
+   for the plugin and installs `requirements.txt` into it.
+3. Restart KiCad and use the **JLCPCB Tools** button in the PCB Editor.
+
+KiCad 10.0 and older continue to use the SWIG action plugin from the same
+checkout. On Linux the selected Python interpreter normally needs the
+distribution wxPython package (for example `python3-wxgtk4.0`); on Windows
+and macOS install wxPython into the chosen Python first.
 
 ### Flatpak :warning:
 

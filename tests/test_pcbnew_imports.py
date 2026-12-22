@@ -29,7 +29,7 @@ _PERMANENT_EXEMPTIONS = {
 }
 # Imports by name not yet behind the backend, by module, with their count.
 # Fabrication's three go when gerber and drill output move to the backend.
-_ALLOWED = {"fabrication.py": 3}
+_ALLOWED = {"fabrication.py": 3, "kicad_runtime.py": 1}
 
 
 def _names(name: str, module: str) -> bool:

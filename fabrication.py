@@ -18,28 +18,55 @@ from typing import TYPE_CHECKING, Any, Optional
 import unicodedata
 import weakref
 
-from pcbnew import (  # pylint: disable=import-error
-    DRILL_MARKS_NO_DRILL_SHAPE,
-    EXCELLON_WRITER,
-    PAD_ATTRIB_NPTH,
-    PLOT_CONTROLLER,
-    PLOT_FORMAT_GERBER,
-    ZONE_FILLER,
-    B_Cu,
-    B_Mask,
-    B_Paste,
-    B_SilkS,
-    Edge_Cuts,
-    F_Cu,
-    F_Mask,
-    F_Paste,
-    F_SilkS,
-    FromMM,
-    IsCopperLayer,
-    Refresh,
-    ToMM,
-    wxPoint,
-)
+from .kicad_runtime import import_pcbnew, using_ipc
+
+if using_ipc():
+    # KiCad 11+ IPC plugins have no SWIG module; these mirror its API.
+    from .ipc_pcbnew import (
+        DRILL_MARKS_NO_DRILL_SHAPE,
+        EXCELLON_WRITER,
+        PAD_ATTRIB_NPTH,
+        PLOT_CONTROLLER,
+        PLOT_FORMAT_GERBER,
+        ZONE_FILLER,
+        B_Cu,
+        B_Mask,
+        B_Paste,
+        B_SilkS,
+        Edge_Cuts,
+        F_Cu,
+        F_Mask,
+        F_Paste,
+        F_SilkS,
+        FromMM,
+        IsCopperLayer,
+        Refresh,
+        ToMM,
+        wxPoint,
+    )
+else:
+    from pcbnew import (  # pylint: disable=import-error
+        DRILL_MARKS_NO_DRILL_SHAPE,
+        EXCELLON_WRITER,
+        PAD_ATTRIB_NPTH,
+        PLOT_CONTROLLER,
+        PLOT_FORMAT_GERBER,
+        ZONE_FILLER,
+        B_Cu,
+        B_Mask,
+        B_Paste,
+        B_SilkS,
+        Edge_Cuts,
+        F_Cu,
+        F_Mask,
+        F_Paste,
+        F_SilkS,
+        FromMM,
+        IsCopperLayer,
+        Refresh,
+        ToMM,
+        wxPoint,
+    )
 
 from .board_parts import ASSEMBLY_FACTS, require_matching_copies
 from .bom_csv import BomGroup, plan_bom
@@ -457,7 +484,7 @@ class Fabrication:
 
     def _board_content(self) -> bytes:
         """Format the live board without synchronizing its project or font files."""
-        pcbnew = import_module("pcbnew")
+        pcbnew = import_pcbnew() if using_ipc() else import_module("pcbnew")
         header = (
             f"(kicad_pcb (version {int(pcbnew.SEXPR_BOARD_FILE_VERSION)}) "
             f'(generator "pcbnew") (generator_version "{pcbnew.GetMajorMinorVersion()}")'
@@ -514,7 +541,7 @@ class Fabrication:
         content = source.read_bytes()
         if hashlib.sha256(content).hexdigest() != expected_digest:
             raise RuntimeError("Temporary board changed before loading; generate again")
-        pcbnew = import_module("pcbnew")
+        pcbnew = import_pcbnew() if using_ipc() else import_module("pcbnew")
         reader = pcbnew.STRING_LINE_READER(content.decode("utf-8"), str(source))
         plugin = pcbnew.PCB_IO_KICAD_SEXPR()
         clone = plugin.DoLoad(reader, None, None, None, 0)
@@ -852,7 +879,7 @@ class Fabrication:
                 + [
                     (
                         f"CuIn{layer}",
-                        getattr(import_module("pcbnew"), f"In{layer}_Cu"),
+                        getattr(import_pcbnew() if using_ipc() else import_module("pcbnew"), f"In{layer}_Cu"),
                         f"Inner layer {layer}",
                     )
                     for layer in range(1, layer_count - 1)

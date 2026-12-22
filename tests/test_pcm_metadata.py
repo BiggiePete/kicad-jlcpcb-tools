@@ -94,9 +94,9 @@ def test_repository_metadata_requires_kicad7_and_preserves_user_files() -> None:
     assert metadata["keep_on_update"] == _PRESERVED_FILES
 
 
-def test_repository_metadata_stops_at_kicad10() -> None:
-    """A SWIG release is never offered to KiCad 10.99 nightlies or KiCad 11."""
-    assert _repository_metadata()["versions"][0]["kicad_version_max"] == "10.0"
+def test_repository_metadata_stops_at_kicad11() -> None:
+    """A release is offered through KiCad 11, never to KiCad 12."""
+    assert _repository_metadata()["versions"][0]["kicad_version_max"] == "11.0"
 
 
 @pytest.mark.parametrize("minimum_version", ["7.0", "8.0"])
@@ -117,7 +117,7 @@ def test_archive_metadata_keeps_minimum_without_release_download_fields(
             "version": "2026.09.15",
             "status": "stable",
             "kicad_version": minimum_version,
-            "kicad_version_max": "10.0",
+            "kicad_version_max": "11.0",
         }
     ]
     assert archive["keep_on_update"] == _PRESERVED_FILES

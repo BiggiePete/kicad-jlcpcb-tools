@@ -2,7 +2,7 @@
 
 import pytest
 
-from core.version import is_version7
+from core.version import is_supported_version, is_version7
 
 
 @pytest.mark.parametrize(
@@ -29,3 +29,23 @@ from core.version import is_version7
 def test_version(version: str, is_seven: bool) -> None:
     """Pick KiCad 7's schematic format by the host's version."""
     assert is_version7(version) == is_seven
+
+
+@pytest.mark.parametrize(
+    "version, supported",
+    [
+        ("6.0", False),
+        ("6.99", False),
+        ("7.0", True),
+        ("10.99", True),
+        ("11.0", True),
+        ("11.0.0-rc1", True),
+        ("11.99", True),
+        ("12.0", False),
+        ("12.99", False),
+        ("unknown", False),
+    ],
+)
+def test_supported_version_range(version: str, supported: bool) -> None:
+    """The plugin supports KiCad 7 through KiCad 11, including nightlies."""
+    assert is_supported_version(version) is supported

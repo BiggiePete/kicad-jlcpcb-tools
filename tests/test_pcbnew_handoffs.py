@@ -69,6 +69,9 @@ _HOLDERS = {
     "schematicexport.py",
     "standalone_impl.py",
     "variant/controller.py",
+    # The IPC facade and entry point stand in for the SWIG bindings on KiCad 11.
+    "ipc_app.py",
+    "ipc_pcbnew.py",
 }
 
 

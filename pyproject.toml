@@ -30,6 +30,14 @@ dependencies = [
     "tqdm>=4.0",
     "retry>=0.9.2",
     "split_file_reader>=0.1.4",
+    # Runtime dependencies of the bundled KiCad IPC client (lib/kipy) used by
+    # KiCad 11+.  They are also listed in requirements.txt for KiCad's plugin
+    # environment.
+    "protobuf>=5.29.6,<6",
+    "pynng>=0.9.0,<0.10.0",
+    "jsonschema>=4.23.0,<5",
+    "zstandard>=0.25.0,<0.26.0",
+    "typing_extensions>=4.13.2; python_version < '3.13'",
 ]
 
 [project.optional-dependencies]
@@ -215,8 +223,6 @@ split-on-trailing-comma = false
 # removes its module from this list until none is left; a module that does not
 # import pcbnew is never listed, so the ban covers it.
 "./fabrication.py" = ["TID251"]
-"./mainwindow.py" = ["TID251"]
-"./schematicexport.py" = ["TID251"]
 
 [tool.ruff.lint.mccabe]
 max-complexity = 25

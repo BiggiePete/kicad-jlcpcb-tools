@@ -17,9 +17,10 @@ from .kicad7 import KiCad7
 from .kicad8 import KiCad8
 from .kicad9 import KiCad9
 from .kicad10 import KiCad10
+from .kicad11 import KiCad11
 
 _BY_MAJOR: dict[int, type[Dialect]] = {
-    dialect.major: dialect for dialect in (KiCad7, KiCad8, KiCad9, KiCad10)
+    dialect.major: dialect for dialect in (KiCad7, KiCad8, KiCad9, KiCad10, KiCad11)
 }
 
 
@@ -27,7 +28,7 @@ def select(pcbnew: Any) -> Dialect:
     """Return the dialect of the KiCad that ``pcbnew`` belongs to, by its major.
 
     A development build reports the major it follows: KiCad 11's nightlies
-    report 10.99, and get KiCad 10's dialect. A major with no dialect raises
+    report 11.99, and get KiCad 11's dialect. A major with no dialect raises
     Unsupported, naming the supported range.
     """
     version = str(pcbnew.GetMajorMinorVersion())

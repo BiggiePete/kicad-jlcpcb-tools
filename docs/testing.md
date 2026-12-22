@@ -7,7 +7,8 @@ python scripts/run_tests.py
 ```
 
 Runs all seven lanes in `.github/workflows/tests.yml`: ordinary Python, native
-wx controls, isolated input, and KiCad 7–10. Architecture follows the Docker
+wx controls, isolated input, KiCad 7 to 10 native SWIG lanes, and KiCad 11
+through its IPC plugin. Architecture follows the Docker
 daemon, using AMD64 compatibility lanes where required.
 
 Use `--architecture amd64` to force AMD64 throughout. Logs and artifacts are

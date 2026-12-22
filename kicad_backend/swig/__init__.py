@@ -1,7 +1,7 @@
-"""The board backend over KiCad's SWIG bindings, for KiCad 7 to 10.
+"""The board backend over KiCad's SWIG bindings, for KiCad 7 to 11.
 
-It reaches KiCad through the ``pcbnew`` module its caller passes in, and
-the records it returns hold no SWIG object.
+It reaches KiCad through the ``pcbnew`` module its caller passes in, or the
+IPC-backed facade on KiCad 11, and the records it returns hold no SWIG object.
 """
 
 from collections.abc import Callable, Sequence
